@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gym Announcements</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3498db;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .announcement-card {
+            background-color: #fff;
+            border-left: 6px solid #3498db;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .announcement-card h3 {
+            margin: 0 0 8px;
+            font-size: 22px;
+            color: #2c3e50;
+        }
+
+        .announcement-card span {
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .announcement-card p {
+            margin: 6px 0;
+            color: #34495e;
+        }
+
+        .announcement-card small {
+            display: block;
+            margin-top: 12px;
+            font-size: 0.85em;
+            color: #777;
+        }
+
+        .top-action {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .add-link {
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #3498db;
+            padding: 10px 16px;
+            border: 2px solid #3498db;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .add-link:hover {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        .no-announcements {
+            text-align: center;
+            font-size: 18px;
+            color: #888;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="page-title">📢 Gym Announcements</h1>
+
+        <div class="top-action">
+            <a class="add-link" href="{% url 'add_announcement' %}">➕ Post a New Announcement</a>
+        </div>
+
+        {% for a in announcements %}
+            <div class="announcement-card">
+                <h3>{{ a.title }} <span>({{ a.type }})</span></h3>
+                <p><strong>Date:</strong> {{ a.date_posted|date:"M d, Y H:i" }}</p>
+                <p>{{ a.message }}</p>
+                <small>Posted by: {{ a.author }}</small>
+            </div>
+        {% empty %}
+            <p class="no-announcements">No announcements yet!</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

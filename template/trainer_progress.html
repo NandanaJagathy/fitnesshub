@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>All User Diet Progress</h2>
+<table border="1">
+    <tr>
+        <th>User</th>
+        <th>Week</th>
+        <th>Plan</th>
+        <th>Status</th>
+        <th>Feedback</th>
+    </tr>
+    {% for item in assignments %}
+    <tr>
+        <td>{{ item.user.name }}</td>
+        <td>{{ item.week_start }} - {{ item.week_end }}</td>
+        <td>{{ item.template.name }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.feedback }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Add User Details</title>
+<style>
+  /* Reset some basic styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.1);
+    padding: 40px 35px;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+    color: #111;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #555;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 1.8px solid #ddd;
+    border-radius: 6px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline-offset: 2px;
+    margin-bottom: 22px;
+    color: #444;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+    outline: none;
+  }
+
+  button {
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.15s ease;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    transform: translateY(-2px);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .container {
+      margin: 30px 20px;
+      padding: 30px 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🧍 Add User Details</h1>
+  <form method="POST">
+    {% csrf_token %}
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required placeholder="Enter full name" />
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" required placeholder="Enter age" min="1" />
+
+    <label for="weight">Weight (kg)</label>
+    <input type="number" id="weight" name="weight" required step="0.1" placeholder="Enter weight in kilograms" min="1" />
+
+    <label for="sex">Sex</label>
+    <select id="sex" name="sex" required>
+      <option value="" disabled selected>Select your sex</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="fitness_goal">Fitness Goal</label>
+    <input type="text" id="fitness_goal" name="fitness_goal" required placeholder="Example: Build muscle, lose weight" />
+
+    <button type="submit">Save Details</button>
+  </form>
+</div>
+
+</body>
+</html>

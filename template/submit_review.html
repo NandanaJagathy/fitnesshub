@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #FFD700;
+      --primary-hover: #e6c200;
+      --text-color: #222;
+      --bg-color: #f4f4f4;
+      --container-bg: #fff;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: var(--container-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--text-color);
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    label {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: block;
+      color: #444;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #fafafa;
+      transition: border-color 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .star-rating {
+      font-size: 1.8rem;
+      display: flex;
+      gap: 10px;
+      margin: 8px 0 20px;
+      user-select: none;
+    }
+
+    .star-rating i {
+      cursor: pointer;
+      color: #ccc;
+      transition: color 0.2s;
+    }
+
+    .star-rating i.selected {
+      color: var(--primary-color);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary-color);
+      color: #000;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🏋️ Submit Your Review</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <label for="username">👤 Username</label>
+    <input type="text" id="username" name="username" placeholder="Enter your name" required>
+
+    <label>⭐ Rating</label>
+    <div class="star-rating" id="starRating">
+      <i class="star" data-value="1">&#9733;</i>
+      <i class="star" data-value="2">&#9733;</i>
+      <i class="star" data-value="3">&#9733;</i>
+      <i class="star" data-value="4">&#9733;</i>
+      <i class="star" data-value="5">&#9733;</i>
+    </div>
+    <input type="hidden" id="rating" name="rating" required>
+
+    <label for="comment">🗣️ Comment</label>
+    <textarea id="comment" name="comment" rows="5" placeholder="Share your thoughts..." required></textarea>
+
+    <button type="submit">Submit Review</button>
+  </form>
+</div>
+
+<script>
+  const stars = document.querySelectorAll('.star-rating .star');
+  const ratingInput = document.getElementById('rating');
+
+  function highlightStars(rating) {
+    stars.forEach(star => {
+      const value = parseInt(star.getAttribute('data-value'));
+      star.classList.toggle('selected', value <= rating);
+    });
+  }
+
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      const value = parseInt(star.getAttribute('data-value'));
+      ratingInput.value = value;
+      highlightStars(value);
+    });
+  });
+</script>
+
+</body>
+</html>
